@@ -1,0 +1,15 @@
+data:
+  dataset_name: "google-research-datasets/go_emotions"
+  subset: "simplified"
+  num_classes: 28
+  min_text_length: 2
+  max_text_length: 1000
+  val_size: 0.1
+  test_size: 0.1
+  random_seed: 42
+model:
+  pretrained_name: "distilbert-base-uncased"
+  max_length: 128
+  batch_size: 32
+  learning_rate: 3e-5
+  epochs: 3
