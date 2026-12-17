@@ -3,7 +3,7 @@ cat << 'EOF' > .gitignore
 .venv/
 __pycache__/
 *.pyc
-data/
-artifacts/
+/data/
+/artifacts/
 .pytest_cache/
 EOF
