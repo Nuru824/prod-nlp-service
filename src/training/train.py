@@ -30,12 +30,12 @@ def evaluate(model: nn.Module, loader: DataLoader, device: torch.device) -> tupl
     return np.vstack(all_probs), np.vstack(all_targets)
 
 def export_to_onnx(model: nn.Module, max_length: int, save_path: Path) -> None:
-    """Exports the trained pytorch model to ONNX format on CPU for fast production serving."""
+    """Exports trained PyTorch model to ONNX format on CPU for fast production serving."""
     model.eval().cpu()
-    
-    dummy_ids = torch.randint(0, 1000, (1, max_length), dtype=torch.long)
-    dummy_mask = torch.ones((1, max_length), dtype=torch.long)
-    
+    # Use batch_size=2 so the legacy JIT tracer never freezes batch_size=1 as a constant
+    dummy_ids = torch.randint(0, 1000, (2, max_length), dtype=torch.long)
+    dummy_mask = torch.ones((2, max_length), dtype=torch.long)
+
     torch.onnx.export(
         model,
         (dummy_ids, dummy_mask),
@@ -43,9 +43,12 @@ def export_to_onnx(model: nn.Module, max_length: int, save_path: Path) -> None:
         input_names=["input_ids", "attention_mask"],
         output_names=["logits"],
         dynamic_axes={
-            "input_ids": {0: "batch_size", 1: "seq_len"}
-        } ,
+            "input_ids": {0: "batch_size", 1: "seq_len"},
+            "attention_mask": {0: "batch_size", 1: "seq_len"},
+            "logits": {0: "batch_size"},
+        },
         opset_version=14,
+        dynamo=False,
     )
 
 def train(dry_run: bool=False) -> None:
