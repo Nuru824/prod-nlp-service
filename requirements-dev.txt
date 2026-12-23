@@ -1,0 +1,9 @@
+-r requirements-serving.txt
+pandas>=2.2.0
+pandera>=0.20.0
+scikit-learn>=1.5.0
+iterative-stratification>=0.1.9
+pyyaml>=6.0.2
+pyarrow>=17.0.0
+pytest>=8.3.0
+ruff>=0.7.0
