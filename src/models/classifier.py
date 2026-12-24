@@ -18,3 +18,4 @@ class MultiLabelClassifier(nn.Module):
         # Pass input_ids and attention_mask into self.model and return outputs.logits
         outputs = self.model(input_ids=input_ids, attention_mask=attention_mask)
         return outputs.logits
+
