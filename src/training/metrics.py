@@ -1,6 +1,7 @@
 import numpy as np
 from sklearn.metrics import f1_score
 
+
 def find_optimal_thresholds(
         probs: np.ndarray,
         targets: np.ndarray,

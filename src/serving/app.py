@@ -1,9 +1,11 @@
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
-import time
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
-from src.serving.predictor import EmotionPredictor, GOEMOTIONS_LABELS
+
+from src.serving.predictor import GOEMOTIONS_LABELS, EmotionPredictor
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 predictor: EmotionPredictor | None = None

@@ -1,6 +1,7 @@
 import torch
-import torch.nn as nn
+from torch import nn
 from transformers import AutoConfig, AutoModelForSequenceClassification
+
 
 class MultiLabelClassifier(nn.Module):
     """Transformer backbone with a multi-label classification head."""

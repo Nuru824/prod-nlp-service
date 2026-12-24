@@ -7,3 +7,5 @@ __pycache__/
 /artifacts/
 .pytest_cache/
 EOF
+
+tempCodeRunnerFile.py

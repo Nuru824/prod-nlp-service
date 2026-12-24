@@ -1,10 +1,11 @@
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pandera.pandas as pa
+import yaml
 from datasets import load_dataset
 from iterstrat.ml_stratifiers import MultilabelStratifiedShuffleSplit
-import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 def load_config(config_path: Path = PROJECT_ROOT/"configs" / "config.yaml") -> dict:

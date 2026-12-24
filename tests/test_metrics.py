@@ -1,5 +1,7 @@
 import numpy as np
+
 from src.training.metrics import compute_multilabel_metrics, find_optimal_thresholds
+
 
 def test_find_optimal_thresholds_improves_f1():
     targets = np.array(

@@ -1,10 +1,12 @@
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pandera as pa
 import pytest
 
 from src.data.prepare import build_schema, to_multihot
+
 
 def test_to_multihot():
     result = to_multihot([0, 3, 27], num_classes=28)

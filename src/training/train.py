@@ -1,13 +1,14 @@
 import argparse
 import json
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import torch
-import torch.nn as nn
+import yaml
+from torch import nn
 from torch.utils.data import DataLoader
 from transformers import AutoTokenizer
-import yaml
 
 from src.data.dataset import EmotionDataset
 from src.models.classifier import MultiLabelClassifier
