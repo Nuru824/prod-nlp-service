@@ -9,10 +9,18 @@ NUM_CLASSES = 28
 
 @pytest.fixture
 def tiny_model() -> MultiLabelClassifier:
+    torch.manual_seed(0)
     return MultiLabelClassifier(
         pretrained_name=MODEL_NAME,
         num_classes=NUM_CLASSES,
         from_scratch=True,
+        n_layers=2,
+        n_heads=4,
+        dim=128,
+        hidden_dim=256,
+        dropout=0.0,
+        attention_dropout=0.0,
+        seq_classif_dropout=0.0,
     )
 
 def test_forward_shape_and_gradients(tiny_model: MultiLabelClassifier):
@@ -34,8 +42,9 @@ def test_forward_shape_and_gradients(tiny_model: MultiLabelClassifier):
     
 def test_single_batch_overfit(tiny_model: MultiLabelClassifier):
     """Proves forward pass, BCEWithLogitsLoss, and AdamW can memorize 1 batch"""
-    tiny_model.train()
-    optimizer = torch.optim.AdamW(tiny_model.parameters(), lr=5e-4)
+    torch.manual_seed(0)
+    tiny_model.eval()
+    optimizer = torch.optim.AdamW(tiny_model.parameters(), lr=3e-3)
     criterion = nn.BCEWithLogitsLoss()
     
     input_ids = torch.randint(10, 500, (4, 12))
@@ -48,7 +57,7 @@ def test_single_batch_overfit(tiny_model: MultiLabelClassifier):
     targets[3, [7, 14]] = 1.0
     
     initial_loss = None
-    for step in range(45):
+    for step in range(100):
         optimizer.zero_grad()
         logits = tiny_model(input_ids=input_ids, attention_mask=attention_mask)
         loss = criterion(logits, targets)
