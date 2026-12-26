@@ -2,6 +2,8 @@
 
 End-to-end ML engineering pipeline classifying text across 28 emotion categories (GoEmotions), built with modular Python, data validation, per-class threshold calibration, ONNX CPU inference, FastAPI, Docker, and GitHub Actions CI.
 
+**Live Demo:** [Try the Multi-Label Emotion Classifier on render](https://prod-nlp-service.onrender.com/docs)
+
 ## Architecture
 1. **Data Contracts & Splitting (`src/data/`):** Pandera schema enforcement + multi-label stratified train/val/test splits stored as typed Parquet files.
 2. **Training & Calibration (`src/training/`):** Mixed-precision (`fp16`) DistilBERT fine-tuning with `BCEWithLogitsLoss`, followed by per-class F1 probability threshold optimization (`thresholds.json`) and ONNX graph export (`model.onnx`).
